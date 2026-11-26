@@ -19,7 +19,7 @@ openssl rand -hex 32
 docker compose --env-file .env.mhai -f compose.mhai.yaml up -d --no-build --pull never
 ```
 
-默认监听本机的 3000 端口。团队使用时，可通过已有内网 HTTPS 反向代理访问，并把 `MHAI_URL` 设为浏览器访问的地址。首次登录创建管理员，账号和会话保存在 Docker 数据卷。镜像采用 Slim 变体，部署包配置适用于基础聊天。
+默认监听本机的 3000 端口。团队使用时，可通过已有内网 HTTPS 反向代理访问，并把 `MHAI_URL` 设为浏览器访问的地址。首次登录创建管理员，账号和会话保存在 Docker 数据卷。管理员连接模型后，在模型设置中给相应用户或组授予读取权限，普通用户即可选择该模型。镜像采用 Slim 变体，部署包配置适用于基础聊天。
 
 ## 从源码构建
 

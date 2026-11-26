@@ -18,6 +18,44 @@ jobs:
           tag=$(node -p "require('./package.json').version")
           echo "MHAI_IMAGE_TAG=$tag" >> "$GITHUB_ENV"
           docker build --build-arg USE_SLIM=true --build-arg BUILD_HASH="$GITHUB_SHA" -t "mhai:$tag" .
+      - name: Verify startup without network access
+        shell: bash
+        run: |
+          docker run -d --name mhai-offline-smoke --network none \
+            -e OFFLINE_MODE=true \
+            -e ENABLE_OPENAI_API=false \
+            -e ENABLE_OLLAMA_API=false \
+            -e RAG_EMBEDDING_ENGINE=openai \
+            -e WEBUI_SECRET_KEY="$(openssl rand -hex 32)" "mhai:$MHAI_IMAGE_TAG"
+          trap 'if [ "$?" -ne 0 ]; then docker logs mhai-offline-smoke; fi; docker rm -f mhai-offline-smoke >/dev/null' EXIT
+          docker exec -i mhai-offline-smoke python - <<'PY'
+          import json
+          from time import sleep
+          from urllib.request import urlopen
+
+          def read(path):
+              with urlopen(f'http://127.0.0.1:8080{path}', timeout=3) as response:
+                  return response.read()
+
+          for attempt in range(30):
+              try:
+                  if json.loads(read('/health'))['status']:
+                      break
+              except OSError:
+                  pass
+              sleep(2)
+          else:
+              raise SystemExit('The container did not become healthy')
+
+          config = json.loads(read('/api/config'))
+          assert config['features']['slim'] is True
+          name = config['name']
+          assert f'<title>{name}</title>' in read('/auth').decode()
+          manifest = json.loads(read('/manifest.json'))
+          assert manifest['name'] == name
+          assert read(manifest['icons'][0]['src']).startswith(b'\x89PNG')
+          print('Verified offline container startup, branded sign-in and app icon.')
+          PY
       - name: Export offline bundle
         shell: bash
         run: |
