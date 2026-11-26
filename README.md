@@ -1,3 +1,7 @@
+# 民航消费者事务中心AI助手
+
+本项目是基于 Open WebUI 的定制分支。离线安装、镜像构建和版本信息见 [部署说明](README.mhai.md)。
+
 <h2>Open WebUI</h2>
 
 <p>Open WebUI is <a href="https://docs.openwebui.com/"><strong>a home for AI</strong></a>: an extensible, easy-to-use, self-hosted platform built to run entirely offline. Connect local models through Ollama, use OpenAI-compatible APIs for local and cloud models, or add agents through <a href="https://docs.openwebui.com/features/open-terminal/agents">Agent Client Protocol (ACP)</a>.</p>

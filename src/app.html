@@ -7,26 +7,7 @@
 		Do not alter, remove, obscure, or replace it except as LICENSE permits:
 		https://docs.openwebui.com/license. -->
 		<link rel="icon" type="image/png" href="/static/favicon.png" crossorigin="use-credentials" />
-		<link
-			rel="icon"
-			type="image/png"
-			href="/static/favicon-96x96.png"
-			sizes="96x96"
-			crossorigin="use-credentials"
-		/>
-		<link
-			rel="icon"
-			type="image/svg+xml"
-			href="/static/favicon.svg"
-			crossorigin="use-credentials"
-		/>
-		<link rel="shortcut icon" href="/static/favicon.ico" crossorigin="use-credentials" />
-		<link
-			rel="apple-touch-icon"
-			sizes="180x180"
-			href="/static/apple-touch-icon.png"
-			crossorigin="use-credentials"
-		/>
+		<link rel="apple-touch-icon" href="/static/favicon.png" crossorigin="use-credentials" />
 		<link rel="manifest" href="/manifest.json" crossorigin="use-credentials" />
 		<meta
 			name="viewport"
@@ -108,9 +89,7 @@
 				// LICENSE covers these Open WebUI splash logo assets.
 				// Do not alter, remove, obscure, or replace them except as LICENSE permits:
 				// https://docs.openwebui.com/license.
-				const preloadHref = document.documentElement.classList.contains('dark')
-					? '/static/splash-dark.png'
-					: '/static/splash.png';
+				const preloadHref = '/static/favicon.png';
 				const preload = document.createElement('link');
 				preload.rel = 'preload';
 				preload.as = 'image';
@@ -132,7 +111,6 @@
 						applyThemeColors();
 					}
 				});
-				const isDarkMode = document.documentElement.classList.contains('dark');
 
 				const logo = document.createElement('img');
 				logo.id = 'logo';
@@ -143,7 +121,7 @@
 				// LICENSE covers this Open WebUI splash logo.
 				// Do not alter, remove, obscure, or replace it except as LICENSE permits:
 				// https://docs.openwebui.com/license.
-				logo.src = isDarkMode ? '/static/splash-dark.png' : '/static/splash.png';
+				logo.src = preloadHref;
 				logo.alt = '';
 
 				document.addEventListener('DOMContentLoaded', function () {
@@ -157,7 +135,7 @@
 			})();
 		</script>
 
-		<title>Open WebUI</title>
+		<title>%sveltekit.env.PUBLIC_WEBUI_NAME%</title>
 
 		%sveltekit.head%
 	</head>
@@ -196,7 +174,7 @@
 					id="logo-her"
 					alt=""
 					style="width: auto; height: 13rem"
-					src="/static/splash.png"
+					src="/static/favicon.png"
 					loading="eager"
 					fetchpriority="high"
 					class="animate-pulse-fast"

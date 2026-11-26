@@ -743,7 +743,7 @@
 		</p>
 	</div>
 
-	{#if isSettingsAdmin({ user: $user, config: $config })}
+	{#if isSettingsAdmin( { user: $user, config: $config } ) && $config?.features?.enable_release_notes !== false}
 		<div>
 			<div class={settingRowClass}>
 				<label

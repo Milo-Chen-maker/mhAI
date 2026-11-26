@@ -512,6 +512,7 @@ type Config = {
 		enable_follow_up_generation: boolean;
 		enable_tags_generation: boolean;
 		enable_version_update_check: boolean;
+		enable_release_notes?: boolean;
 		enable_pyodide_file_persistence?: boolean;
 		folder_max_file_count?: number;
 		websocket_heartbeat_interval?: number | null;

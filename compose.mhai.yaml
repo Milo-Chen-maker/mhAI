@@ -1,0 +1,35 @@
+services:
+  mhai:
+    image: mhai:${MHAI_IMAGE_TAG:-0.13.5}
+    build:
+      context: .
+      args:
+        USE_SLIM: "true"
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "${MHAI_BIND:-127.0.0.1}:${MHAI_PORT:-3000}:8080"
+    environment:
+      WEBUI_SECRET_KEY: ${MHAI_SECRET_KEY:?Set MHAI_SECRET_KEY in the deployment environment}
+      WEBUI_URL: ${MHAI_URL:-http://localhost:3000}
+      CORS_ALLOW_ORIGIN: ${MHAI_URL:-http://localhost:3000}
+      DEFAULT_LOCALE: zh-CN
+      OFFLINE_MODE: "true"
+      ENABLE_VERSION_UPDATE_CHECK: "false"
+      ENABLE_RELEASE_NOTES: "false"
+      ENABLE_COMMUNITY_SHARING: "false"
+      ENABLE_WEB_SEARCH: "false"
+      ENABLE_CODE_INTERPRETER: "false"
+      RAG_EMBEDDING_ENGINE: openai
+      ENABLE_OLLAMA_API: ${MHAI_ENABLE_OLLAMA:-false}
+      OLLAMA_BASE_URL: ${MHAI_OLLAMA_URL:-http://host.docker.internal:11434}
+      ENABLE_OPENAI_API: ${MHAI_ENABLE_OPENAI:-true}
+      OPENAI_API_BASE_URL: ${MHAI_OPENAI_URL:-http://host.docker.internal:8000/v1}
+      OPENAI_API_KEY: ${MHAI_OPENAI_API_KEY:-}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - mhai-data:/app/backend/data
+
+volumes:
+  mhai-data:

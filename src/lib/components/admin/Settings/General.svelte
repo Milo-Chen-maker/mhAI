@@ -212,15 +212,17 @@
 							{/if}
 						</div>
 
-						<button
-							class="mt-0.5 text-xs text-base-400 transition-colors hover:text-base-700 dark:text-base-600 dark:hover:text-base-300"
-							type="button"
-							on:click={() => {
-								showChangelog.set(true);
-							}}
-						>
-							{$i18n.t('settings.admin.general.seeWhatSNew.label')}
-						</button>
+						{#if $config?.features?.enable_release_notes !== false}
+							<button
+								class="mt-0.5 text-xs text-base-400 transition-colors hover:text-base-700 dark:text-base-600 dark:hover:text-base-300"
+								type="button"
+								on:click={() => {
+									showChangelog.set(true);
+								}}
+							>
+								{$i18n.t('settings.admin.general.seeWhatSNew.label')}
+							</button>
+						{/if}
 					</div>
 
 					{#if WEBUI_BUILD_CHANNEL === 'main' && $config?.features?.enable_version_update_check}

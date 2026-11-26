@@ -53,6 +53,7 @@ export default defineConfig({
 	},
 	server: {
 		proxy: {
+			'/manifest.json': backendTarget,
 			'/api': {
 				target: backendTarget,
 				changeOrigin: true,

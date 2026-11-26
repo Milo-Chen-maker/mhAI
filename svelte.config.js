@@ -3,6 +3,12 @@ import { resolveBuildInfo } from './scripts/build-info.js';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import fs from 'node:fs';
 
+const branding = JSON.parse(
+	fs.readFileSync(new URL('./backend/open_webui/branding.json', import.meta.url), 'utf8')
+);
+process.env.PUBLIC_WEBUI_NAME =
+	process.env.WEBUI_NAME || process.env.PUBLIC_WEBUI_NAME || branding.name;
+
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
 	// Consult https://kit.svelte.dev/docs/integrations#preprocessors

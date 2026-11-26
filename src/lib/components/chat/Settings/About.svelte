@@ -75,7 +75,11 @@
 			title={`${$WEBUI_NAME} ${$i18n.t('settings.personal.about.sections.version.title')}`}
 			first
 		>
-			<UserSettingRow description={$i18n.t('settings.personal.about.seeWhatSNew.description')}>
+			<UserSettingRow
+				description={$config?.features?.enable_release_notes !== false
+					? $i18n.t('settings.personal.about.seeWhatSNew.description')
+					: undefined}
+			>
 				<div slot="label" class="flex flex-col text-xs text-base-600 dark:text-base-400">
 					<div
 						class="flex flex-wrap {($settings?.highContrastMode ?? false)
@@ -105,16 +109,18 @@
 						{/if}
 					</div>
 
-					<button
-						class="self-start {($settings?.highContrastMode ?? false)
-							? 'inline-flex min-h-6 items-center'
-							: ''} {actionButtonClass}"
-						on:click={() => {
-							showChangelog.set(true);
-						}}
-					>
-						<div>{$i18n.t('settings.personal.about.seeWhatSNew.label')}</div>
-					</button>
+					{#if $config?.features?.enable_release_notes !== false}
+						<button
+							class="self-start {($settings?.highContrastMode ?? false)
+								? 'inline-flex min-h-6 items-center'
+								: ''} {actionButtonClass}"
+							on:click={() => {
+								showChangelog.set(true);
+							}}
+						>
+							<div>{$i18n.t('settings.personal.about.seeWhatSNew.label')}</div>
+						</button>
+					{/if}
 				</div>
 
 				{#if WEBUI_BUILD_CHANNEL === 'main' && $config?.features?.enable_version_update_check}
@@ -141,7 +147,7 @@
 					{$i18n.t('license purchased by')}
 					<span class="capitalize">{$config?.license_metadata?.organization_name}</span>
 				</div>
-			{:else}
+			{:else if $config?.features?.enable_community_sharing}
 				<div class="flex flex-wrap gap-x-1.5 gap-y-1 text-xs text-base-400 dark:text-base-600">
 					{#each communityLinks as [label, href], idx}
 						{#if idx > 0}<span aria-hidden="true">·</span>{/if}
@@ -162,6 +168,9 @@
 		{/if}
 
 		<UserSettingSection>
+			<p class="text-xs text-base-600 dark:text-base-400">
+				This deployment is a customized fork of Open WebUI.
+			</p>
 			<div class="text-xs text-base-400 dark:text-base-500">
 				{$i18n.t('Emoji graphics provided by')}
 				<a href="https://github.com/jdecked/twemoji" target="_blank">Twemoji</a>, {$i18n.t(
